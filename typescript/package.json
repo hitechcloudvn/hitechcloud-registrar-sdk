@@ -1,6 +1,6 @@
 {
   "name": "hitechcloud-registrar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official TypeScript/JavaScript SDK for HiTechCloud Registrar",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
