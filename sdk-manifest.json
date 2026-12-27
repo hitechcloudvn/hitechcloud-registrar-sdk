@@ -1,0 +1,1384 @@
+{
+  "key": "registrar",
+  "title": "HiTechCloud Registrar",
+  "summary_en": "Domain registrar API for resellers and partners: availability, pricing, registration, transfer, renewal, DNS/DNSSEC, contacts and an event poll queue. .vn domains require a VNNIC registrant dossier.",
+  "summary_vi": "API nhà đăng ký tên miền cho đại lý/đối tác: kiểm tra, báo giá, đăng ký, chuyển, gia hạn, DNS/DNSSEC, contact và hàng đợi sự kiện poll. Tên miền .vn cần hồ sơ chủ thể theo quy định VNNIC.",
+  "products": [
+    "/ten-mien",
+    "/tra-cuu-vong-doi-ten-mien-whois-ten-mien",
+    "/bang-gia-dang-ky-ten-mien",
+    "/bang-gia-ten-mien-quoc-te",
+    "/bang-gia-ten-mien-vn"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/ten-mien",
+  "base_url": "https://epp.hitechcloud.vn/v1",
+  "env_prefix": "HITECHCLOUD_REGISTRAR",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hcr_<key_id 16 chars>.<secret >=32 chars>"
+  },
+  "idempotency_header": "Idempotency-Key",
+  "error_format": "{\"error\":{\"code\":\"<code>\",\"reason\":\"<reason|null>\",\"message\":\"…\",\"provider_code\":null,\"retryable\":false}}",
+  "endpoints": [
+    {
+      "id": "health",
+      "group": "system",
+      "method": "GET",
+      "path": "/health",
+      "summary_en": "Service health (no authentication).",
+      "summary_vi": "Kiểm tra tình trạng dịch vụ (không cần khoá).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "whoami",
+      "group": "system",
+      "method": "GET",
+      "path": "/whoami",
+      "summary_en": "Identity, scopes and client scope of the calling API key.",
+      "summary_vi": "Danh tính, scope và phạm vi khách của khoá đang gọi.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "listTlds",
+      "group": "catalog",
+      "method": "GET",
+      "path": "/tlds",
+      "summary_en": "TLDs on sale with VND sale prices (register/renew/transfer/restore by years) and rules.",
+      "summary_vi": "Danh sách TLD đang bán kèm giá bán VND theo số năm và quy tắc.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "checkDomains",
+      "group": "catalog",
+      "method": "POST",
+      "path": "/check",
+      "summary_en": "Check availability for 1-50 domains (domains[] or sld + tlds[]); returns an array.",
+      "summary_vi": "Kiểm tra còn trống 1–50 tên miền (domains[] hoặc sld + tlds[]); trả về mảng.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "domains",
+          "type": "array<string>",
+          "required": false,
+          "description": "Domain names to check (alternative to sld + tlds)"
+        },
+        {
+          "name": "sld",
+          "type": "string",
+          "required": false,
+          "description": "Single label without dots, combined with tlds"
+        },
+        {
+          "name": "tlds",
+          "type": "array<string>",
+          "required": false,
+          "description": "TLDs to combine with sld, e.g. [\"vn\",\"com\"]"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "quote",
+      "group": "catalog",
+      "method": "POST",
+      "path": "/quote",
+      "summary_en": "Live price quote (read-only) for an operation and one or more term lengths.",
+      "summary_vi": "Báo giá trực tuyến (chỉ đọc) cho một thao tác và các số năm.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "description": "Domain name"
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "required": true,
+          "description": "register|create|renew|transfer|restore"
+        },
+        {
+          "name": "years",
+          "type": "array<integer>",
+          "required": false,
+          "description": "Term lengths 1-10, at most 10 values; default [1]"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "whois",
+      "group": "catalog",
+      "method": "GET",
+      "path": "/whois/{domain}",
+      "summary_en": "WHOIS/RDAP lookup with personal data redacted.",
+      "summary_vi": "Tra WHOIS/RDAP, dữ liệu cá nhân đã che.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "listStates",
+      "group": "locations",
+      "method": "GET",
+      "path": "/locations/states",
+      "summary_en": "Vietnamese provinces (administrative units v2) for .vn registrant profiles.",
+      "summary_vi": "Danh sách tỉnh/thành (đơn vị hành chính v2) cho hồ sơ chủ thể .vn.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "listWards",
+      "group": "locations",
+      "method": "GET",
+      "path": "/locations/wards",
+      "summary_en": "Wards of a province (administrative units v2).",
+      "summary_vi": "Danh sách phường/xã của một tỉnh (đơn vị hành chính v2).",
+      "query": [
+        {
+          "name": "state_id",
+          "required": true,
+          "type": "integer",
+          "description": "Province id from listStates"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "listDomains",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domains",
+      "summary_en": "List domains visible to the key, with filters, sorting and pagination.",
+      "summary_vi": "Danh sách tên miền khoá được xem, có lọc, sắp xếp, phân trang.",
+      "query": [
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "Domain status filter"
+        },
+        {
+          "name": "tld",
+          "required": false,
+          "type": "string",
+          "description": "TLD filter"
+        },
+        {
+          "name": "q",
+          "required": false,
+          "type": "string",
+          "description": "Search in name"
+        },
+        {
+          "name": "expiring_days",
+          "required": false,
+          "type": "integer",
+          "description": "Only domains expiring within N days"
+        },
+        {
+          "name": "hb_client_id",
+          "required": false,
+          "type": "integer",
+          "description": "Customer id filter (ignored when the key is bound to a customer)"
+        },
+        {
+          "name": "page",
+          "required": false,
+          "type": "integer",
+          "description": "Page, default 1"
+        },
+        {
+          "name": "per_page",
+          "required": false,
+          "type": "integer",
+          "description": "1-200, default 50"
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "name|tld|status|provider|client|created|expires|updated"
+        },
+        {
+          "name": "dir",
+          "required": false,
+          "type": "string",
+          "description": "asc|desc"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getDomain",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domains/{name}",
+      "summary_en": "Domain detail.",
+      "summary_vi": "Chi tiết tên miền.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "syncDomain",
+      "group": "domains",
+      "method": "POST",
+      "path": "/domains/{name}/sync",
+      "summary_en": "Refresh domain data from the upstream registry/provider.",
+      "summary_vi": "Đồng bộ lại dữ liệu tên miền từ nhà cung cấp/registry.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getDomainHistory",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domains/{name}/history",
+      "summary_en": "Operations and audit history of a domain.",
+      "summary_vi": "Lịch sử thao tác và nhật ký của tên miền.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getVnDossier",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domains/{name}/vn-dossier",
+      "summary_en": "Status of the VNNIC registrant dossier (.vn only): declaration, eKYC, sign/eKYC links, deadline.",
+      "summary_vi": "Trạng thái hồ sơ chủ thể VNNIC (.vn): tờ khai, eKYC, liên kết ký/eKYC, hạn nộp.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "registerDomain",
+      "group": "orders",
+      "method": "POST",
+      "path": "/domains/register",
+      "summary_en": "Register a domain (paid). Requires scope orders and Idempotency-Key. 200 = completed, 202 = pending.",
+      "summary_vi": "Đăng ký tên miền (có phí). Cần scope orders và Idempotency-Key. 200 = xong, 202 = đang xử lý.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "description": "Domain name (Unicode or punycode)"
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "required": true,
+          "description": "Term in years within TLD min/max"
+        },
+        {
+          "name": "nameservers",
+          "type": "array<string>",
+          "required": true,
+          "description": "Nameservers; glue as host=IP[,IP]"
+        },
+        {
+          "name": "contacts",
+          "type": "object",
+          "required": true,
+          "description": "{registrant: Contact, admin?: Contact, tech?: Contact, billing?: Contact}. Contact object: kind (individual|organization), name, organization?, email, phone (+84.912345678), fax?, address1, address2?, city, state?, postcode?, country (ISO 3166-1 alpha-2), vn? (VNNIC profile: id_type cccd|passport|mst, id_number, birthday?, gender?, state_id?, ward_id?, representative?, representative_position?)"
+        },
+        {
+          "name": "idprotection",
+          "type": "boolean",
+          "required": false,
+          "description": "WHOIS privacy (not allowed for .vn)"
+        },
+        {
+          "name": "hb_client_id",
+          "type": "integer",
+          "required": false,
+          "description": "Owner customer id (only for keys not bound to a customer)"
+        },
+        {
+          "name": "hb_domain_id",
+          "type": "integer",
+          "required": false,
+          "description": "Linked billing domain id, optional"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": true,
+      "dangerous": true
+    },
+    {
+      "id": "transferDomain",
+      "group": "orders",
+      "method": "POST",
+      "path": "/domains/transfer",
+      "summary_en": "Transfer a domain in (paid). Requires scope orders and Idempotency-Key.",
+      "summary_vi": "Chuyển tên miền về (có phí). Cần scope orders và Idempotency-Key.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "description": "Domain name"
+        },
+        {
+          "name": "auth_code",
+          "type": "string",
+          "required": true,
+          "description": "EPP auth code, 6-255 chars"
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "required": false,
+          "description": "Default 1 (.vn allows 0-10)"
+        },
+        {
+          "name": "nameservers",
+          "type": "array<string>",
+          "required": false,
+          "description": "Optional; empty keeps current NS"
+        },
+        {
+          "name": "contacts",
+          "type": "object",
+          "required": false,
+          "description": "{registrant: Contact, admin?: Contact, tech?: Contact, billing?: Contact}. Contact object: kind (individual|organization), name, organization?, email, phone (+84.912345678), fax?, address1, address2?, city, state?, postcode?, country (ISO 3166-1 alpha-2), vn? (VNNIC profile: id_type cccd|passport|mst, id_number, birthday?, gender?, state_id?, ward_id?, representative?, representative_position?)"
+        },
+        {
+          "name": "hb_client_id",
+          "type": "integer",
+          "required": false,
+          "description": "Owner customer id (only for keys not bound to a customer)"
+        },
+        {
+          "name": "hb_domain_id",
+          "type": "integer",
+          "required": false,
+          "description": "Linked billing domain id, optional"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": true,
+      "dangerous": true
+    },
+    {
+      "id": "renewDomain",
+      "group": "orders",
+      "method": "POST",
+      "path": "/domains/{name}/renew",
+      "summary_en": "Renew a domain (paid). Requires scope orders and Idempotency-Key; total term max 10 years.",
+      "summary_vi": "Gia hạn tên miền (có phí). Cần scope orders và Idempotency-Key; tổng thời hạn tối đa 10 năm.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "years",
+          "type": "integer",
+          "required": true,
+          "description": "Years to add"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": true,
+      "dangerous": true
+    },
+    {
+      "id": "restoreDomain",
+      "group": "orders",
+      "method": "POST",
+      "path": "/domains/{name}/restore",
+      "summary_en": "Restore a domain in redemption (paid, RGP). Requires scope orders and Idempotency-Key.",
+      "summary_vi": "Chuộc tên miền đang redemption (có phí, RGP). Cần scope orders và Idempotency-Key.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "rgp_report",
+          "type": "object",
+          "required": false,
+          "description": "Optional RFC 3915 report: pre_data, post_data, del_time, res_time, res_reason, statements[>=2], other?"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": true,
+      "dangerous": true
+    },
+    {
+      "id": "requestDeleteDomain",
+      "group": "lifecycle",
+      "method": "POST",
+      "path": "/domains/{name}/delete",
+      "summary_en": "Request domain deletion (scope orders). 202 if queued for manual handling.",
+      "summary_vi": "Yêu cầu xoá tên miền (scope orders). 202 nếu chờ xử lý thủ công.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "reason",
+          "type": "string",
+          "required": true,
+          "description": "Reason for deletion"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "getTransferStatus",
+      "group": "lifecycle",
+      "method": "GET",
+      "path": "/domains/{name}/transfer",
+      "summary_en": "Status of a pending transfer (transfer query).",
+      "summary_vi": "Trạng thái yêu cầu chuyển (transfer query).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "transferAction",
+      "group": "lifecycle",
+      "method": "POST",
+      "path": "/domains/{name}/transfer/{action}",
+      "summary_en": "Approve, reject or cancel a transfer; action = approve|reject|cancel. Reject needs an ICANN reason code.",
+      "summary_vi": "Chấp thuận/từ chối/huỷ chuyển; action = approve|reject|cancel. Từ chối cần mã lý do ICANN.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Required for reject: evidence_of_fraud|udrp_or_urs_action|court_order|identity_dispute|nonpayment_previous_period|express_written_objection|within_60_days_of_registration_or_transfer|change_of_registrant_lock"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "description": "Free note"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "getStatuses",
+      "group": "lifecycle",
+      "method": "GET",
+      "path": "/domains/{name}/statuses",
+      "summary_en": "Current EPP status flags split into client*/server*.",
+      "summary_vi": "Cờ trạng thái EPP hiện tại, tách client*/server*.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "updateStatuses",
+      "group": "lifecycle",
+      "method": "PUT",
+      "path": "/domains/{name}/statuses",
+      "summary_en": "Add/remove client* flags (clientHold, clientUpdateProhibited, clientDeleteProhibited, clientRenewProhibited, clientTransferProhibited).",
+      "summary_vi": "Thêm/bỏ cờ client* (clientHold, clientUpdateProhibited, clientDeleteProhibited, clientRenewProhibited, clientTransferProhibited).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "add",
+          "type": "array<string>",
+          "required": false,
+          "description": "Flags to add"
+        },
+        {
+          "name": "remove",
+          "type": "array<string>",
+          "required": false,
+          "description": "Flags to remove"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "sendRestoreReport",
+      "group": "lifecycle",
+      "method": "POST",
+      "path": "/domains/{name}/restore-report",
+      "summary_en": "Submit an RGP restore report (RFC 3915) after a restore request (scope orders).",
+      "summary_vi": "Gửi RGP restore report (RFC 3915) sau yêu cầu chuộc (scope orders).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "pre_data",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "post_data",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "del_time",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "res_time",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "res_reason",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "statements",
+          "type": "array<string>",
+          "required": true,
+          "description": "At least 2 statements"
+        },
+        {
+          "name": "other",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getNameservers",
+      "group": "manage",
+      "method": "GET",
+      "path": "/domains/{name}/nameservers",
+      "summary_en": "Get nameservers.",
+      "summary_vi": "Xem nameserver.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "setNameservers",
+      "group": "manage",
+      "method": "PUT",
+      "path": "/domains/{name}/nameservers",
+      "summary_en": "Replace nameservers; in-bailiwick NS as host=IP[,IP] creates glue.",
+      "summary_vi": "Thay nameserver; NS thuộc chính tên miền ghi host=IP[,IP] để tạo glue.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "nameservers",
+          "type": "array<string>",
+          "required": true,
+          "description": "Nameservers"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getContacts",
+      "group": "manage",
+      "method": "GET",
+      "path": "/domains/{name}/contacts",
+      "summary_en": "Get domain contacts (personal data masked).",
+      "summary_vi": "Xem contact của tên miền (dữ liệu cá nhân đã che).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "setContacts",
+      "group": "manage",
+      "method": "PUT",
+      "path": "/domains/{name}/contacts",
+      "summary_en": "Update contacts (Change of Registrant: 60-day transfer lock unless opted out; email change triggers re-verification).",
+      "summary_vi": "Cập nhật contact (đổi chủ thể: khoá chuyển 60 ngày trừ khi opt-out; đổi email phải xác minh lại).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "registrant",
+          "type": "object",
+          "required": true,
+          "description": "Contact object: kind (individual|organization), name, organization?, email, phone (+84.912345678), fax?, address1, address2?, city, state?, postcode?, country (ISO 3166-1 alpha-2), vn? (VNNIC profile: id_type cccd|passport|mst, id_number, birthday?, gender?, state_id?, ward_id?, representative?, representative_position?)"
+        },
+        {
+          "name": "admin",
+          "type": "object",
+          "required": false,
+          "description": "Contact"
+        },
+        {
+          "name": "tech",
+          "type": "object",
+          "required": false,
+          "description": "Contact"
+        },
+        {
+          "name": "billing",
+          "type": "object",
+          "required": false,
+          "description": "Contact"
+        },
+        {
+          "name": "opt_out_transfer_lock",
+          "type": "boolean",
+          "required": false,
+          "description": "Opt out of the 60-day lock (ICANN Transfer Policy II.C)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getEppCode",
+      "group": "manage",
+      "method": "GET",
+      "path": "/domains/{name}/epp-code",
+      "summary_en": "Retrieve the EPP auth code (some providers only email it to the registrant). Needs write scope.",
+      "summary_vi": "Lấy mã EPP (một số nhà cung cấp chỉ gửi email chủ thể). Cần quyền ghi.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "sendEppCode",
+      "group": "manage",
+      "method": "POST",
+      "path": "/domains/{name}/epp-code/send",
+      "summary_en": "Email the EPP code directly to the registrant (code not returned).",
+      "summary_vi": "Gửi mã EPP thẳng tới email chủ thể (không trả mã).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "resendVerification",
+      "group": "manage",
+      "method": "POST",
+      "path": "/domains/{name}/verification/resend",
+      "summary_en": "Resend the registrant verification email (max once per 10 minutes).",
+      "summary_vi": "Gửi lại thư xác minh chủ thể (tối đa 1 lần/10 phút).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getLock",
+      "group": "manage",
+      "method": "GET",
+      "path": "/domains/{name}/lock",
+      "summary_en": "Get transfer lock state.",
+      "summary_vi": "Xem trạng thái khoá chuyển.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "setLock",
+      "group": "manage",
+      "method": "PUT",
+      "path": "/domains/{name}/lock",
+      "summary_en": "Set transfer lock.",
+      "summary_vi": "Đặt khoá chuyển.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "locked",
+          "type": "boolean",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "setPrivacy",
+      "group": "manage",
+      "method": "PUT",
+      "path": "/domains/{name}/privacy",
+      "summary_en": "Enable/disable WHOIS privacy.",
+      "summary_vi": "Bật/tắt ẩn thông tin WHOIS.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "setAutorenew",
+      "group": "manage",
+      "method": "PUT",
+      "path": "/domains/{name}/autorenew",
+      "summary_en": "Enable/disable auto-renew.",
+      "summary_vi": "Bật/tắt tự gia hạn.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getDnsRecords",
+      "group": "dns",
+      "method": "GET",
+      "path": "/domains/{name}/dns",
+      "summary_en": "DNS records hosted at the provider.",
+      "summary_vi": "Bản ghi DNS lưu tại nhà cung cấp.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "setDnsRecords",
+      "group": "dns",
+      "method": "PUT",
+      "path": "/domains/{name}/dns",
+      "summary_en": "Replace the full DNS record set at the provider. Body is a JSON array of records.",
+      "summary_vi": "Thay toàn bộ bản ghi DNS tại nhà cung cấp. Body là mảng JSON bản ghi.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "[]",
+          "type": "array<object>",
+          "required": true,
+          "description": "Array of {name, type (A|AAAA|CNAME|MX|TXT|NS|SRV|CAA), content, ttl, priority?}"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "listHosts",
+      "group": "dns",
+      "method": "GET",
+      "path": "/domains/{name}/hosts",
+      "summary_en": "List host objects (child nameservers/glue).",
+      "summary_vi": "Danh sách host (child NS/glue).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "createHost",
+      "group": "dns",
+      "method": "POST",
+      "path": "/domains/{name}/hosts",
+      "summary_en": "Create a host object with IPs.",
+      "summary_vi": "Tạo host kèm IP.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "host",
+          "type": "string",
+          "required": true,
+          "description": "e.g. ns1.example.vn"
+        },
+        {
+          "name": "ips",
+          "type": "array<string>",
+          "required": true,
+          "description": "IPv4/IPv6"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "updateHost",
+      "group": "dns",
+      "method": "POST",
+      "path": "/domains/{name}/hosts/{host}",
+      "summary_en": "Replace the IP set of a host (upsert).",
+      "summary_vi": "Thay toàn bộ IP của host (upsert).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "host",
+          "type": "string",
+          "required": false,
+          "description": "Host name (path value is used)"
+        },
+        {
+          "name": "ips",
+          "type": "array<string>",
+          "required": true,
+          "description": "IPv4/IPv6"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "deleteHost",
+      "group": "dns",
+      "method": "DELETE",
+      "path": "/domains/{name}/hosts/{host}",
+      "summary_en": "Delete a host object.",
+      "summary_vi": "Xoá host.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getDnssec",
+      "group": "dns",
+      "method": "GET",
+      "path": "/domains/{name}/dnssec",
+      "summary_en": "Get DS records.",
+      "summary_vi": "Xem bản ghi DS.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "setDnssec",
+      "group": "dns",
+      "method": "PUT",
+      "path": "/domains/{name}/dnssec",
+      "summary_en": "Replace DS records (empty array disables DNSSEC). Body is a JSON array.",
+      "summary_vi": "Thay bản ghi DS (mảng rỗng = tắt DNSSEC). Body là mảng JSON.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "[]",
+          "type": "array<object>",
+          "required": true,
+          "description": "Array of {key_tag, algorithm, digest_type, digest}"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getDnssecKeys",
+      "group": "dns",
+      "method": "GET",
+      "path": "/domains/{name}/dnssec/keys",
+      "summary_en": "Get DNSSEC data as DNSKEY view.",
+      "summary_vi": "Xem DNSSEC dạng DNSKEY.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "setDnssecKeys",
+      "group": "dns",
+      "method": "PUT",
+      "path": "/domains/{name}/dnssec/keys",
+      "summary_en": "Submit DNSKEYs; server computes DS (SHA-256) and replaces DS at the registry. Body is a JSON array.",
+      "summary_vi": "Gửi DNSKEY; máy chủ tự tính DS (SHA-256) và thay DS tại registry. Body là mảng JSON.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "[]",
+          "type": "array<object>",
+          "required": true,
+          "description": "Array of {flags, protocol, algorithm, public_key}"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "listContactObjects",
+      "group": "contacts",
+      "method": "GET",
+      "path": "/contacts",
+      "summary_en": "List standalone contact objects (EPP contact).",
+      "summary_vi": "Danh sách đối tượng contact độc lập (EPP contact).",
+      "query": [
+        {
+          "name": "q",
+          "required": false,
+          "type": "string",
+          "description": "Search"
+        },
+        {
+          "name": "page",
+          "required": false,
+          "type": "integer",
+          "description": "Page"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "createContactObject",
+      "group": "contacts",
+      "method": "POST",
+      "path": "/contacts",
+      "summary_en": "Create a contact object; .vn ID number/birthday stored encrypted.",
+      "summary_vi": "Tạo contact; số giấy tờ/ngày sinh .vn được mã hoá.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Desired contact id 3-16 chars; auto if empty"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": true,
+          "description": "individual|organization"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "organization",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": true,
+          "description": "+84.912345678"
+        },
+        {
+          "name": "fax",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "address1",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "address2",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "postcode",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "required": true,
+          "description": "ISO 3166-1 alpha-2"
+        },
+        {
+          "name": "vn",
+          "type": "object",
+          "required": false,
+          "description": "VNNIC profile"
+        },
+        {
+          "name": "hb_client_id",
+          "type": "integer",
+          "required": false,
+          "description": "Owner customer id (keys not bound to a customer)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getContactObject",
+      "group": "contacts",
+      "method": "GET",
+      "path": "/contacts/{id}",
+      "summary_en": "Get a contact object (ID number masked).",
+      "summary_vi": "Xem contact (số giấy tờ đã che).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "updateContactObject",
+      "group": "contacts",
+      "method": "PUT",
+      "path": "/contacts/{id}",
+      "summary_en": "Update a contact object (full Contact body).",
+      "summary_vi": "Cập nhật contact (body Contact đầy đủ).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "kind",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "address1",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "organization",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "vn",
+          "type": "object",
+          "required": false,
+          "description": "VNNIC profile"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "deleteContactObject",
+      "group": "contacts",
+      "method": "DELETE",
+      "path": "/contacts/{id}",
+      "summary_en": "Soft-delete a contact object; refused if linked to a domain.",
+      "summary_vi": "Xoá mềm contact; từ chối nếu đang gắn tên miền.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "pollMessages",
+      "group": "poll",
+      "method": "GET",
+      "path": "/poll",
+      "summary_en": "Unacknowledged event messages, oldest first (EPP poll req). epp_result 1300 = empty, 1301 = has messages.",
+      "summary_vi": "Tin sự kiện chưa ack, cũ nhất trước (EPP poll req). epp_result 1300 = hết, 1301 = còn.",
+      "query": [
+        {
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "description": "1-100, default 1"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "ackPollMessage",
+      "group": "poll",
+      "method": "POST",
+      "path": "/poll/{id}/ack",
+      "summary_en": "Acknowledge a poll message.",
+      "summary_vi": "Xác nhận đã đọc tin poll.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    }
+  ],
+  "webhook": {
+    "events": [
+      "domain.register",
+      "domain.transfer",
+      "domain.renew",
+      "domain.restore",
+      "domain.status_changed",
+      "domain.delete_requested",
+      "domain.delete",
+      "domain.nameservers",
+      "domain.contacts",
+      "domain.lock",
+      "domain.privacy",
+      "domain.dns",
+      "domain.dnssec",
+      "domain.host.upsert",
+      "domain.host.delete",
+      "domain.statuses",
+      "domain.transfer_approve",
+      "domain.transfer_reject",
+      "domain.transfer_cancel",
+      "domain.epp_code",
+      "domain.epp_code_send",
+      "domain.restore_report",
+      "operation.succeeded"
+    ],
+    "signature_header": "X-Registrar-Signature",
+    "timestamp_header": "X-Registrar-Timestamp",
+    "scheme": "sha256_prefixed_ts_dot_body",
+    "scheme_notes": "X-Registrar-Signature: sha256=<hex HMAC-SHA256(secret, \"<ts>.<body>\")>, ts = X-Registrar-Timestamp (unix seconds, UTC), body = raw request body bytes. Server has no tolerance check on the receiver side; recommend 300 s.",
+    "tolerance_seconds": 300,
+    "extra_headers": [
+      "X-Registrar-Event"
+    ],
+    "payload_shape": "{event, at (RFC3339), data:{domain, status?, hb_domain_id?, ...}}",
+    "retry": "exponential backoff 2^attempt minutes (max 720), up to 10 attempts"
+  },
+  "rate_limits_en": "The registrar API passes through upstream registry limits; check accepts at most 50 names per call (setting check.max_batch). RDAP: 60 requests/min/IP.",
+  "rate_limits_vi": "API chuyển tiếp giới hạn của registry; /check tối đa 50 tên/lần (cấu hình check.max_batch). RDAP: 60 lượt/phút/IP.",
+  "sandbox": false
+}
