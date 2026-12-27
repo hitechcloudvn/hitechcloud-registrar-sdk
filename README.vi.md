@@ -34,7 +34,7 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Ngôn ngữ | Cài đặt |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/releases/download/v0.1.0/hitechcloud-registrar-0.1.0.tgz` |
-| Python 3.9+ | `pip install "hitechcloud-registrar @ git+https://github.com/hitechcloudvn/hitechcloud-registrar-sdk@v0.1.0#subdirectory=python"` |
+| Python 3.10+ | `pip install "hitechcloud-registrar @ git+https://github.com/hitechcloudvn/hitechcloud-registrar-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-registrar-sdk/go@v0.1.0` |
 | PHP 8.1+ | thêm `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk"}` vào `repositories`, rồi `composer require hitechcloud/registrar-sdk:^0.1` |
 | Java 17+ | tải `hitechcloud-registrar-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-registrar:0.1.0` khi đã đăng) |
