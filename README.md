@@ -31,18 +31,18 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/releases); registry publishing (npm, PyPI, Packagist, Maven Central, NuGet, RubyGems, crates.io) is prepared and switched on once the registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
 
 | Language | Install |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/releases/download/v0.1.0/hitechcloud-registrar-0.1.0.tgz` |
 | Python 3.10+ | `pip install "hitechcloud-registrar @ git+https://github.com/hitechcloudvn/hitechcloud-registrar-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-registrar-sdk/go@v0.1.0` |
-| PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk"}` to `repositories`, then `composer require hitechcloud/registrar-sdk:^0.1` |
+| PHP 8.1+ | `composer require hitechcloud/registrar-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/registrar-sdk)) |
 | Java 17+ | download `hitechcloud-registrar-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-registrar:0.1.0` once published) |
 | C# / .NET 8 | download `HiTechCloud.Registrar.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Registrar` once published) |
 | Ruby 3.1+ | `gem "hitechcloud-registrar", git: "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
-| Rust (stable) | `hitechcloud-registrar = { git = "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk", tag = "v0.1.0" }` |
+| Rust (stable) | `cargo add hitechcloud-registrar` ([crates.io](https://crates.io/crates/hitechcloud-registrar)) |
 
 ## Quick start
 

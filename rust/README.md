@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Registrar. Async (Tokio + reqwest with rustls)
 
 ```toml
 [dependencies]
-hitechcloud-registrar = { git = "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk" }
+hitechcloud-registrar = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
