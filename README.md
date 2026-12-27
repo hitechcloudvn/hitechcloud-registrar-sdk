@@ -7,7 +7,7 @@
 
 Domain registrar API for resellers and partners: availability, pricing, registration, transfer, renewal, DNS/DNSSEC, contacts and an event poll queue. .vn domains require a VNNIC registrant dossier.
 
-Official SDKs for **HiTechCloud Registrar** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 51 endpoints in 10 groups, all generated from one manifest so every language behaves the same.
+Official SDKs for **HiTechCloud Registrar** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 51 endpoints in 10 groups, all generated from one manifest so every language behaves the same.
 
 | | |
 |---|---|
@@ -31,18 +31,21 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/releases); PHP packages are on Packagist, Rust crates on crates.io, Kotlin artifacts on GitHub Packages, and the Swift package is used straight from the git tag; publishing to npm, PyPI, Maven Central, NuGet, RubyGems and pub.dev is prepared and switches on once those registry accounts are configured.
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/releases/download/v0.1.0/hitechcloud-registrar-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-registrar @ git+https://github.com/hitechcloudvn/hitechcloud-registrar-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-registrar-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/releases/download/v0.2.0/hitechcloud-registrar-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-registrar @ git+https://github.com/hitechcloudvn/hitechcloud-registrar-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-registrar-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/registrar-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/registrar-sdk)) |
-| Java 17+ | download `hitechcloud-registrar-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-registrar:0.1.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.Registrar.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Registrar` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-registrar", git: "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-registrar-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-registrar:0.2.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Registrar.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.Registrar` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-registrar", git: "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-registrar` ([crates.io](https://crates.io/crates/hitechcloud-registrar)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-registrar-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk.git", from: "0.2.0")`, product `HiTechCloudRegistrar` |
+| Dart 3.3+ / Flutter | `hitechcloud_registrar: {git: {url: https://github.com/hitechcloudvn/hitechcloud-registrar-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_registrar` once on pub.dev) |
 
 ## Quick start
 
@@ -71,7 +74,28 @@ client, err := registrar.NewClient(registrar.Options{}) // reads HITECHCLOUD_REG
 result, err := client.System.Health(ctx)
 ```
 
-Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+**Kotlin**
+
+```kotlin
+val client = Registrar() // reads HITECHCLOUD_REGISTRAR_*
+val result = client.system.health() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Registrar() // reads HITECHCLOUD_REGISTRAR_*
+let result = try await client.system.health()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Registrar(); // reads HITECHCLOUD_REGISTRAR_*
+final result = await client.system.health();
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
 ## Endpoints
 

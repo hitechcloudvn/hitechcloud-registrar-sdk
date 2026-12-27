@@ -1,6 +1,6 @@
 # HiTechCloud Registrar — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-registrar:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-registrar:0.2.0` (Java 17+).
 
 ```java
 RegistrarClient client = ClientOptions.builder()
