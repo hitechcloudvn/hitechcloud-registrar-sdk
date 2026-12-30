@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-registrar-sdk-en.pptx) · [PDF](hitechcloud-r
 | A retry after a timeout may register the name twice | Orders need an Idempotency-Key, so a retry is safe |
 | Transfers are followed by refreshing a web page | Signed webhooks or the poll queue report every change |
 | Request code is copied from a wiki page and slowly diverges | A tested client per language, all generated from the same manifest |
-| A 429 answer stops the whole script | The client waits for Retry-After and tries again, up to 3 times |
 
 ## The registrar functions
 

@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-registrar-sdk-vi.pptx) · [PDF](hitechcloud
 | Thử lại sau khi hết giờ có thể đăng ký hai lần | Đơn hàng bắt buộc có Idempotency-Key nên thử lại an toàn |
 | Theo dõi chuyển tên miền bằng cách tải lại trang | Webhook có ký hoặc hàng đợi poll báo từng thay đổi |
 | Đoạn mã gọi API chép từ wiki rồi mỗi nơi sửa một kiểu | Mỗi ngôn ngữ có client kèm kiểm thử, sinh từ cùng một manifest |
-| Gặp mã 429 là cả script dừng | Client chờ theo Retry-After rồi thử lại, tối đa 3 lần |
 
 ## Các chức năng nhà đăng ký
 
