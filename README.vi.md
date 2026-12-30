@@ -1,31 +1,32 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud Registrar: API nhà đăng ký cho đại lý: tìm, đăng ký, chuyển và gia hạn tên miền bằng code"></p>
 
 # SDK HiTechCloud Registrar
+
+[English](README.md) · **Tiếng Việt**
+
+Bộ thư viện cho HiTechCloud Registrar API dành cho đại lý và đối tác tên miền: giá, đơn hàng, liên hệ, DNS, DNSSEC và hàng đợi sự kiện. Bạn cần khoá API, cấp qua ticket hỗ trợ kèm phạm vi quyền và danh sách IP. Tên miền .vn còn cần hồ sơ chủ thể.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-registrar-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-registrar-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Các chức năng nhà đăng ký: Kiểm tra và báo giá; Đơn hàng; Quản lý tên miền; DNS và DNSSEC; Cho cả máy chủ và di động; Thử lại có kiểm soát"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Kiểm tra → Báo giá → Đăng ký → Theo dõi"></p>
+
+## Thông tin nhanh
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-API nhà đăng ký tên miền cho đại lý/đối tác: kiểm tra, báo giá, đăng ký, chuyển, gia hạn, DNS/DNSSEC, contact và hàng đợi sự kiện poll. Tên miền .vn cần hồ sơ chủ thể theo quy định VNNIC.
-
-Bộ SDK chính thức cho **HiTechCloud Registrar** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 51 endpoint trong 10 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
-
-| | |
-|---|---|
+| Mục | Giá trị |
+| --- | --- |
 | URL gốc của API | `https://epp.hitechcloud.vn/v1` |
-| Xác thực | `Authorization: Bearer hcr_<key_id 16 chars>.<secret >=32 chars>` |
+| Xác thực | Bearer token: `hcr_<key_id>.<secret>` |
 | Cổng quản lý (tạo khoá, cấu hình) | <https://my.hitechcloud.vn> |
 | Tài liệu | <https://developers.hitechcloud.vn/ten-mien> |
 | Sản phẩm | [/ten-mien](https://hitechcloud.vn/ten-mien), [/tra-cuu-vong-doi-ten-mien-whois-ten-mien](https://hitechcloud.vn/tra-cuu-vong-doi-ten-mien-whois-ten-mien), [/bang-gia-dang-ky-ten-mien](https://hitechcloud.vn/bang-gia-dang-ky-ten-mien), [/bang-gia-ten-mien-quoc-te](https://hitechcloud.vn/bang-gia-ten-mien-quoc-te), [/bang-gia-ten-mien-vn](https://hitechcloud.vn/bang-gia-ten-mien-vn) |
 | Package Laravel | [hitechcloudvn/hitechcloud-registrar-laravel](https://github.com/hitechcloudvn/hitechcloud-registrar-laravel) |
-
-## Cấu hình
-
-| Biến môi trường | Ý nghĩa |
-|---|---|
-| `HITECHCLOUD_REGISTRAR_URL` | URL gốc (mặc định `https://epp.hitechcloud.vn/v1`) |
-| `HITECHCLOUD_REGISTRAR_KEY` | Khoá API (hcr_<key_id 16 chars>.<secret >=32 chars>) |
-
-Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
 
 ## Cài đặt
 
@@ -45,7 +46,66 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-registrar-sdk.git", from: "0.2.0")`, product `HiTechCloudRegistrar` |
 | Dart 3.3+ / Flutter | `hitechcloud_registrar: {git: {url: https://github.com/hitechcloudvn/hitechcloud-registrar-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_registrar` khi đã lên pub.dev) |
 
-Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
+## Bắt đầu nhanh
+
+**TypeScript**
+
+```ts
+import { Registrar } from "hitechcloud-registrar";
+
+const client = new Registrar({ apiKey: process.env.HITECHCLOUD_REGISTRAR_KEY });
+const result = await client.system.health();
+```
+
+**Python**
+
+```python
+from hitechcloud_registrar import Registrar
+
+client = Registrar()  # đọc HITECHCLOUD_REGISTRAR_* từ biến môi trường
+result = client.system.health()
+```
+
+**Go**
+
+```go
+client, err := registrar.NewClient(registrar.Options{}) // đọc HITECHCLOUD_REGISTRAR_*
+result, err := client.System.Health(ctx)
+```
+
+**Kotlin**
+
+```kotlin
+val client = Registrar() // đọc HITECHCLOUD_REGISTRAR_*
+val result = client.system.health() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Registrar() // đọc HITECHCLOUD_REGISTRAR_*
+let result = try await client.system.health()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Registrar(); // đọc HITECHCLOUD_REGISTRAR_*
+final result = await client.system.health();
+```
+
+Mỗi thư mục ngôn ngữ ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) có README riêng, một ví dụ và bộ kiểm thử.
+
+## Cấu hình
+
+| Biến môi trường | Ý nghĩa |
+|---|---|
+| `HITECHCLOUD_REGISTRAR_URL` | URL gốc (mặc định `https://epp.hitechcloud.vn/v1`) |
+| `HITECHCLOUD_REGISTRAR_KEY` | Khoá API: `hcr_<key_id>.<secret>` |
+
+Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
+
+> Mỗi khoá có phạm vi quyền (`domains:read`, `domains:write`, `orders`…) và danh sách IP dạng CIDR; gọi từ IP khác trả `403`. Khoá do HiTechCloud cấp theo yêu cầu qua ticket hỗ trợ. Thao tác tốn tiền cần quyền `orders`.
 
 ## Danh sách endpoint
 
@@ -113,7 +173,7 @@ Sự kiện: `domain.register`, `domain.transfer`, `domain.renew`, `domain.resto
 
 ## Lỗi
 
-Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng.
+Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng. Dịch vụ trả lỗi ở dạng `{"error":{"code":"<code>","reason":"<reason|null>","message":"…","provider_code":null,"retryable":false}}`.
 
 ## Giới hạn
 
@@ -130,3 +190,7 @@ SDK được sinh bởi `hitechcloud-sdk-generator` từ [`sdk-manifest.json`](s
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

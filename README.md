@@ -1,33 +1,32 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Registrar SDK: Registrar API for resellers: search, register, transfer and renew domains from code"></p>
 
 # HiTechCloud Registrar SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for the HiTechCloud Registrar API used by domain resellers and partners. It covers prices, orders, contacts, DNS, DNSSEC and a poll queue. You need an API key, issued through a support ticket with scopes and an IP allow-list. Names under .vn also need a registrant dossier.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-registrar-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-registrar-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="The registrar functions: Check and quote; Orders; Name management; DNS and DNSSEC; Server and mobile languages; Careful retries"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Check → Quote → Register → Follow"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-registrar-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Domain registrar API for resellers and partners: availability, pricing, registration, transfer, renewal, DNS/DNSSEC, contacts and an event poll queue. .vn domains require a VNNIC registrant dossier.
-
-Official SDKs for **HiTechCloud Registrar** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 51 endpoints in 10 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://epp.hitechcloud.vn/v1` |
-| Authentication | `Authorization: Bearer hcr_<key_id 16 chars>.<secret >=32 chars>` |
+| Authentication | Bearer token: `hcr_<key_id>.<secret>` |
 | Portal (keys, settings) | <https://my.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/ten-mien> |
 | Products | [/ten-mien](https://hitechcloud.vn/ten-mien), [/tra-cuu-vong-doi-ten-mien-whois-ten-mien](https://hitechcloud.vn/tra-cuu-vong-doi-ten-mien-whois-ten-mien), [/bang-gia-dang-ky-ten-mien](https://hitechcloud.vn/bang-gia-dang-ky-ten-mien), [/bang-gia-ten-mien-quoc-te](https://hitechcloud.vn/bang-gia-ten-mien-quoc-te), [/bang-gia-ten-mien-vn](https://hitechcloud.vn/bang-gia-ten-mien-vn) |
 | Laravel package | [hitechcloudvn/hitechcloud-registrar-laravel](https://github.com/hitechcloudvn/hitechcloud-registrar-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_REGISTRAR_URL` | Base URL (default `https://epp.hitechcloud.vn/v1`) |
-| `HITECHCLOUD_REGISTRAR_KEY` | API key (hcr_<key_id 16 chars>.<secret >=32 chars>) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Authorization: Bearer hcr_<key_id>.<secret>. Each key has scopes (domains:read, domains:write, orders, ...) and an IP allow-list (CIDR); calls from other IPs get 403. Keys are issued by HiTechCloud on request (support ticket); there is no self-service key creation. Paid operations need scope orders.
 
 ## Install
 
@@ -97,6 +96,17 @@ final result = await client.system.health();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_REGISTRAR_URL` | Base URL (default `https://epp.hitechcloud.vn/v1`) |
+| `HITECHCLOUD_REGISTRAR_KEY` | API key: `hcr_<key_id>.<secret>` |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Each key has scopes (`domains:read`, `domains:write`, `orders` and others) and an IP allow-list in CIDR form; calls from other addresses return `403`. Keys are issued by HiTechCloud on request through a support ticket. Paid operations need the `orders` scope.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -164,6 +174,7 @@ Events: `domain.register`, `domain.transfer`, `domain.renew`, `domain.restore`, 
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":{"code":"<code>","reason":"<reason|null>","message":"…","provider_code":null,"retryable":false}}`.
+
 ## Limits
 
 The registrar API passes through upstream registry limits; check accepts at most 50 names per call (setting check.max_batch). RDAP: 60 requests/min/IP.
@@ -179,3 +190,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
